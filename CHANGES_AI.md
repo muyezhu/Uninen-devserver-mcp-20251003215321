@@ -1,5 +1,6 @@
 # AI Generated Changes
 
+- 2025-10-02: Added optional experimental section with playwright boolean to application configuration, implemented typed ExperimentalFeature enum, and comprehensive tests for experimental configuration handling. (Claude 4.1 Opus)
 - 2025-05-31: Proofread and corrected copilot-instructions.md for grammar, capitalization, and style consistency. (Claude Sonnet 4)
 - 2025-05-31: Format change (human)
 
