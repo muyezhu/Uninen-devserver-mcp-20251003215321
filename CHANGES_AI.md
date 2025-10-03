@@ -1,5 +1,6 @@
 # AI Generated Changes
 
+- 2025-10-02: Added optional experimental section to the configuration with a playwright boolean flag. (Jules)
 - 2025-05-31: Proofread and corrected copilot-instructions.md for grammar, capitalization, and style consistency. (Claude Sonnet 4)
 - 2025-05-31: Format change (human)
 
