@@ -1,5 +1,6 @@
 # AI Generated Changes
 
+- 2025-06-01: Added experimental config with Playwright flag and supporting tests. (gpt-5-codex)
 - 2025-05-31: Proofread and corrected copilot-instructions.md for grammar, capitalization, and style consistency. (Claude Sonnet 4)
 - 2025-05-31: Format change (human)
 

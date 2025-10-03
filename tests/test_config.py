@@ -7,7 +7,7 @@ import pytest
 import yaml
 
 from devserver_mcp.config import load_config, resolve_config_path
-from devserver_mcp.types import Config, ServerConfig
+from devserver_mcp.types import Config, ExperimentalFeature, ServerConfig
 
 
 def test_load_config_success():
@@ -105,3 +105,20 @@ def test_config_model_validation():
     assert server.port == 8000
     assert server.prefix_logs is False
     assert server.autostart is True
+
+
+def test_config_experimental_defaults():
+    config = Config(servers={})  # type: ignore[arg-type]
+
+    assert config.experimental.playwright is False
+    assert config.experimental.enabled_features() == set()
+
+
+def test_config_experimental_playwright_enabled():
+    config = Config(
+        servers={},  # type: ignore[arg-type]
+        experimental={"playwright": True},
+    )
+
+    assert config.experimental.playwright is True
+    assert config.experimental.enabled_features() == {ExperimentalFeature.PLAYWRIGHT}
