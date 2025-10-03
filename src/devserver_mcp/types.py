@@ -1,6 +1,7 @@
 from collections.abc import Awaitable, Callable
+from typing import Optional
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class ServerConfig(BaseModel):
@@ -11,8 +12,13 @@ class ServerConfig(BaseModel):
     autostart: bool = False
 
 
+class ExperimentalConfig(BaseModel):
+    playwright: bool = Field(default=False)
+
+
 class Config(BaseModel):
     servers: dict[str, ServerConfig]
+    experimental: Optional[ExperimentalConfig] = None
 
 
 LogCallback = Callable[[str, str, str], None] | Callable[[str, str, str], Awaitable[None]]
