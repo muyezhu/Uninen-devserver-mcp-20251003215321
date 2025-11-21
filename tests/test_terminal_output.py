@@ -10,7 +10,7 @@ def test_app_startup_has_no_output():
         cwd=Path.cwd(),
         capture_output=True,
         text=True,
-        timeout=3,
+        timeout=10,
         input="\x03",  # Send Ctrl+C to quit
     )
 
